@@ -313,7 +313,7 @@
           <a href="projects/air-purifier.html" class="block border-b border-rule bg-paper" aria-label="Read more about the smart air purifier">
             <svg class="diagram block w-full aspect-[16/9]" viewBox="0 0 480 270" role="img" aria-labelledby="paTitle paDesc">
               <title id="paTitle">How the smart air purifier fits together</title>
-              <desc id="paDesc">A PM2.5 sensor and a motion sensor feed the ESP32, which makes every decision on the device. It switches the 12 V fan through a relay, shows readings on the OLED, and sends a copy to the Blynk app over Wi-Fi.</desc>
+              <desc id="paDesc">A PM2.5 sensor and a motion sensor feed the ESP32, which makes every decision on the device: the fan comes on above 25 µg/m³ when someone is in the room and above 55 when it is empty. It switches the 12 V fan through a relay, shows readings on the OLED, and sends a copy to the Blynk app over Wi-Fi.</desc>
               <defs>
                 <pattern id="paGrid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="rgba(64,98,140,.09)" /></pattern>
                 <marker id="paArrow" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M2 1.6 8.6 5 2 8.4" /></marker>
@@ -328,10 +328,15 @@
                 <text class="name" x="78" y="174" text-anchor="middle">Motion sensor</text>
                 <text class="sub" x="78" y="192" text-anchor="middle">PIR</text></g>
               <!-- the board decides -->
-              <g class="node ai box" style="--delay: .25s"><rect x="184" y="52" width="100" height="166" rx="6" />
-                <text class="name" x="234" y="124" text-anchor="middle">ESP32</text>
-                <text class="sub" x="234" y="144" text-anchor="middle">makes every</text>
-                <text class="sub" x="234" y="159" text-anchor="middle">decision</text></g>
+              <g class="node ai box" style="--delay: .25s"><rect x="174" y="52" width="120" height="166" rx="6" />
+                <text class="name" x="234" y="86" text-anchor="middle">ESP32</text>
+                <path d="M190 99H278" stroke="var(--rule)" />
+                <text class="sub" x="234" y="121" text-anchor="middle">fan on above</text>
+                <text class="name" x="192" y="147" style="fill: var(--ink)">25</text>
+                <text class="sub" x="217" y="146">someone in</text>
+                <text class="name" x="192" y="171" style="fill: var(--ink)">55</text>
+                <text class="sub" x="217" y="170">room empty</text>
+                <text class="sub" x="234" y="198" text-anchor="middle">µg/m³ of PM2.5</text></g>
               <!-- outputs -->
               <g class="node box" style="--delay: .5s"><rect x="330" y="42" width="134" height="50" rx="6" />
                 <text class="name" x="397" y="64" text-anchor="middle">Fan</text>
@@ -343,12 +348,12 @@
                 <text class="name" x="397" y="200" text-anchor="middle">Blynk</text>
                 <text class="sub" x="397" y="217" text-anchor="middle">phone, over Wi-Fi</text></g>
 
-              <path class="wire draw" style="--delay: .15s" d="M143 93H181" marker-end="url(#paArrow)" />
-              <path class="wire draw" style="--delay: .2s" d="M143 177H181" marker-end="url(#paArrow)" />
-              <path class="wire draw" style="--delay: .4s" d="M287 67H327" marker-end="url(#paArrow)" />
-              <path class="wire draw" style="--delay: .5s" d="M287 135H327" marker-end="url(#paArrow)" />
+              <path class="wire draw" style="--delay: .15s" d="M143 93H171" marker-end="url(#paArrow)" />
+              <path class="wire draw" style="--delay: .2s" d="M143 177H171" marker-end="url(#paArrow)" />
+              <path class="wire draw" style="--delay: .4s" d="M297 67H327" marker-end="url(#paArrow)" />
+              <path class="wire draw" style="--delay: .5s" d="M297 135H327" marker-end="url(#paArrow)" />
               <!-- Wi-Fi is the one link that can drop, so it's dashed -->
-              <g class="box" style="--delay: .75s"><path class="wire" style="stroke-dasharray: 4 5" d="M287 203H327" marker-end="url(#paArrow)" /></g>
+              <g class="box" style="--delay: .75s"><path class="wire" style="stroke-dasharray: 4 5" d="M297 203H327" marker-end="url(#paArrow)" /></g>
             </svg>
           </a>
           <div class="p-6 flex flex-col grow">
