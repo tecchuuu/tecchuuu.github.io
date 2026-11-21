@@ -250,6 +250,20 @@
           </div>
         </article>
 
+        <!-- CS446 Cloud Watchdog -->
+        <article class="sheet overflow-hidden flex flex-col">
+          <a href="projects/cloud-watchdog.html" class="block border-b border-rule bg-paper" aria-label="Read more about Cloud Watchdog">
+            <img src="assets/img/projects/thumbs/cloud-watchdog-dashboard.jpg" alt="The Cloud Watchdog dashboard: four findings graded F, with Fix, Delete and Ignore on each" loading="lazy" class="w-full aspect-[16/9] object-cover object-left-top" />
+          </a>
+          <div class="p-6 flex flex-col grow">
+            <p class="kind"><strong>Course project</strong>, CS446 Cloud Computing, 2026</p>
+            <h3 class="mt-2 text-[1.4rem]">Cloud Watchdog</h3>
+            <p class="mt-3 muted">Scans an AWS account every day for wasted money and security holes, grades it A to F, and fixes them from a dashboard, with a preview first and a hash-chained log after.</p>
+            <div class="mt-4 flex flex-wrap gap-1.5"><span class="tag">AWS serverless</span><span class="tag">OpenTofu</span><span class="tag">Cognito</span></div>
+            <a href="projects/cloud-watchdog.html" class="mt-auto pt-5 ink-link font-medium self-start">Read more</a>
+          </div>
+        </article>
+
         <!-- Neural network from scratch (personal project) -->
         <article class="sheet overflow-hidden flex flex-col">
           <a href="projects/neural-network.html" class="block border-b border-rule bg-paper" aria-label="Read more about the Neural Network from Scratch">
@@ -297,7 +311,45 @@
         <!-- CS423 Smart Air Purifier (IoT) -->
         <article class="sheet overflow-hidden flex flex-col">
           <a href="projects/air-purifier.html" class="block border-b border-rule bg-paper" aria-label="Read more about the smart air purifier">
-            <img src="assets/img/projects/thumbs/iot-air-purifier-build.jpg" alt="The assembled smart air purifier prototype" loading="lazy" class="w-full aspect-[16/9] object-cover" />
+            <svg class="diagram block w-full aspect-[16/9]" viewBox="0 0 480 270" role="img" aria-labelledby="paTitle paDesc">
+              <title id="paTitle">How the smart air purifier fits together</title>
+              <desc id="paDesc">A PM2.5 sensor and a motion sensor feed the ESP32, which makes every decision on the device. It switches the 12 V fan through a relay, shows readings on the OLED, and sends a copy to the Blynk app over Wi-Fi.</desc>
+              <defs>
+                <pattern id="paGrid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="rgba(64,98,140,.09)" /></pattern>
+                <marker id="paArrow" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M2 1.6 8.6 5 2 8.4" /></marker>
+              </defs>
+              <rect width="480" height="270" fill="url(#paGrid)" />
+
+              <!-- sensors in -->
+              <g class="node box" style="--delay: 0s"><rect x="16" y="66" width="124" height="54" rx="6" />
+                <text class="name" x="78" y="90" text-anchor="middle">PM2.5 sensor</text>
+                <text class="sub" x="78" y="108" text-anchor="middle">PMS5003</text></g>
+              <g class="node box" style="--delay: .1s"><rect x="16" y="150" width="124" height="54" rx="6" />
+                <text class="name" x="78" y="174" text-anchor="middle">Motion sensor</text>
+                <text class="sub" x="78" y="192" text-anchor="middle">PIR</text></g>
+              <!-- the board decides -->
+              <g class="node ai box" style="--delay: .25s"><rect x="184" y="52" width="100" height="166" rx="6" />
+                <text class="name" x="234" y="124" text-anchor="middle">ESP32</text>
+                <text class="sub" x="234" y="144" text-anchor="middle">makes every</text>
+                <text class="sub" x="234" y="159" text-anchor="middle">decision</text></g>
+              <!-- outputs -->
+              <g class="node box" style="--delay: .5s"><rect x="330" y="42" width="134" height="50" rx="6" />
+                <text class="name" x="397" y="64" text-anchor="middle">Fan</text>
+                <text class="sub" x="397" y="81" text-anchor="middle">12 V, via a relay</text></g>
+              <g class="node box" style="--delay: .6s"><rect x="330" y="110" width="134" height="50" rx="6" />
+                <text class="name" x="397" y="132" text-anchor="middle">OLED</text>
+                <text class="sub" x="397" y="149" text-anchor="middle">on the device</text></g>
+              <g class="node box" style="--delay: .7s"><rect x="330" y="178" width="134" height="50" rx="6" />
+                <text class="name" x="397" y="200" text-anchor="middle">Blynk</text>
+                <text class="sub" x="397" y="217" text-anchor="middle">phone, over Wi-Fi</text></g>
+
+              <path class="wire draw" style="--delay: .15s" d="M143 93H181" marker-end="url(#paArrow)" />
+              <path class="wire draw" style="--delay: .2s" d="M143 177H181" marker-end="url(#paArrow)" />
+              <path class="wire draw" style="--delay: .4s" d="M287 67H327" marker-end="url(#paArrow)" />
+              <path class="wire draw" style="--delay: .5s" d="M287 135H327" marker-end="url(#paArrow)" />
+              <!-- Wi-Fi is the one link that can drop, so it's dashed -->
+              <g class="box" style="--delay: .75s"><path class="wire" style="stroke-dasharray: 4 5" d="M287 203H327" marker-end="url(#paArrow)" /></g>
+            </svg>
           </a>
           <div class="p-6 flex flex-col grow">
             <p class="kind"><strong>Course project</strong>, IoT and hardware, 2026</p>
