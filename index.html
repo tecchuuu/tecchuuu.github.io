@@ -219,6 +219,10 @@
               Behavioural AI on top of Wazuh's rules, built to catch the attacks that stay under rule
               thresholds. It runs NVIDIA Morpheus on an H100 GPU, with a SOC console I built.
             </p>
+            <p class="mt-3 prose">
+              It caught a brute force spread over ten addresses that Wazuh's standard rules missed entirely
+              (recall 0.00 against 1.00), and slow password guessing that only NVIDIA's model could see.
+            </p>
             <div class="mt-5 flex flex-wrap gap-1.5">
               <span class="tag">Wazuh</span><span class="tag">Apache Kafka</span><span class="tag">NVIDIA Morpheus</span>
               <span class="tag">PyTorch</span><span class="tag">FastAPI</span><span class="tag">React</span>

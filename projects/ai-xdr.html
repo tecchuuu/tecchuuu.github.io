@@ -64,7 +64,7 @@
 
       <a href="../index.html#projects" class="ink-link text-[0.95rem]">All projects</a>
 
-      <p class="kind mt-10"><strong>Senior project</strong>, CS497&ndash;498 at Bangkok University, sponsored by SIAM AI Cloud, completed 2026</p>
+      <p class="kind mt-10"><strong>Senior project</strong>, CS497&ndash;498 at Bangkok University, sponsored by SIAM AI Cloud, defended November 2026</p>
       <h1 class="mt-3 text-[2.6rem] sm:text-[3.6rem]">AI-Enhanced XDR</h1>
       <p class="mt-4 font-serif text-[1.35rem] sm:text-[1.5rem] leading-snug prose">
         Behavioural AI on top of Wazuh's rules, built to catch the attacks that stay under rule thresholds.
@@ -142,10 +142,16 @@
 
           <h2 class="mt-12 text-[1.9rem]">What it found</h2>
           <div class="mt-4 prose">
-            <p>Tested with live attacks, a public labelled dataset and my own lab data, the AI caught brute force spread
+            <p>Tested with live attacks, a public labelled dataset (AIT-LDS) and my own lab data, the AI caught brute force spread
               across many addresses, which Wazuh's standard alert level missed. Only NVIDIA's model reliably caught
               password guessing slowed to one attempt every few minutes.</p>
-            <p>Rules still win on single crafted requests, like one SQL injection. So the answer is both, not one
+            <ul class="diamonds mt-4 space-y-2">
+              <li>A brute force spread over ten addresses: <b>0.00</b> recall for Wazuh at its standard alert level, <b>1.00</b> for every model.</li>
+              <li>Guessing slowed to one attempt every six minutes: Morpheus DFP caught <b>83%</b> of it, the other models a third or less.</li>
+              <li>One live directory scan raised <b>3,000+</b> Wazuh alerts and a single AI detection.</li>
+              <li>False alarms stayed between <b>0 and 3.6%</b> for every method, and the LLM explains a detection in about a second.</li>
+            </ul>
+            <p class="mt-4">Rules still win on single crafted requests, like one SQL injection. So the answer is both, not one
               instead of the other.</p>
           </div>
 
